@@ -18,23 +18,15 @@ try {
 app.get("/api/display", (req, res) => {
   var randomIndex = Math.floor(Math.random() * obj.length) + 1
   const data = req.query
-  
-  console.log(data)  
+  res.set('Content-Type', 'image/svg+xml');
   // console.log(obj[randomIndex].quote)
   // console.log('index', [randomIndex])
-  res.send(getSVG(quote=obj[randomIndex].quote, author=obj[randomIndex].author, data))
+  res.send(getSVG(quote = obj[randomIndex].quote, author = obj[randomIndex].author, data))
 });
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
-
-
-
-
-
-
-
 
 
 // function getSVG() {
