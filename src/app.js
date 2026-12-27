@@ -25,11 +25,11 @@ app.get("/api/display", (req, res) => {
   res.send(getSVG(quote=obj[randomIndex].quote, author=obj[randomIndex].author, data))
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+// app.listen(PORT, () => {
+//   console.log(`Server is running on http://localhost:${PORT}`);
+// });
 
-
+module.exports = app;
 
 
 
