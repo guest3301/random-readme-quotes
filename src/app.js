@@ -19,6 +19,7 @@ app.get("/api/display", (req, res) => {
   var randomIndex = Math.floor(Math.random() * obj.length) + 1
   const data = req.query
   res.set('Content-Type', 'image/svg+xml');
+  res.set('Cache-Control', data.duration);
   // console.log(obj[randomIndex].quote)
   // console.log('index', [randomIndex])
   res.send(getSVG(quote = obj[randomIndex].quote, author = obj[randomIndex].author, data))
