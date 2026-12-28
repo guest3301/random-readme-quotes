@@ -27,8 +27,11 @@ https://random-readme-quotes.onrender.com/api/display?color=48F73B&background=00
 ```
 parameters:
 color=`hex` (to specify the font color)
+
 background=`hex` (to specify the background color)
+
 height=`value`&width=`value` (specifies height and width of the image)
+
 duration=`seconds` (to specify for long the quote should stay, defaults to 1 day when unspecified. eg: 3600 = 1 hour)
 
 To use in README.md files:
