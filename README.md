@@ -26,13 +26,10 @@ The project is currently deployed to render.com (on Hobby plan)
 https://random-readme-quotes.onrender.com/api/display?color=48F73B&background=000000&height=200&width=700&duration=15
 ```
 parameters:
-color=`hex` (to specify the font color)
-
-background=`hex` (to specify the background color)
-
-height=`value`&width=`value` (specifies height and width of the image)
-
-duration=`seconds` (to specify for long the quote should stay, defaults to 1 day when unspecified. eg: 3600 = 1 hour)
+- color=`hex` (to specify the font color)
+- background=`hex` (to specify the background color)
+- height=`value`&width=`value` (specifies height and width of the image)
+- duration=`seconds` (to specify for long the quote should stay, defaults to 1 day when unspecified. eg: 3600 = 1 hour, 86400 = 1 day)
 
 To use in README.md files:
 ```
