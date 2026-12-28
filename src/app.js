@@ -1,7 +1,5 @@
 const express = require("express");
 const { writeFileSync, readFileSync } = require('node:fs')
-const { createSVGWindow } = require('svgdom')
-const { SVG, registerWindow } = require('@svgdotjs/svg.js')
 
 const { getSVG } = require('./assets/svg')
 
@@ -9,39 +7,26 @@ const app = express();
 const PORT = 3000;
 
 try {
-  const data = readFileSync('helper/quotes.json', 'utf8');
+  const data = readFileSync('helper/quotes.json', 'utf8'); //  will read the file  synchronously this time.
   var obj = JSON.parse(data)
 } catch (err) {
   console.error('Error reading file:', err);
 }
 
 app.get("/api/display", (req, res) => {
-  var randomIndex = Math.floor(Math.random() * obj.length) + 1
+  const randomIndex = Math.floor(Math.random() * obj.length) + 1 // I don't think this is really random. Maybe we need some cryptographically randomshit?
   const data = req.query
   res.set('Content-Type', 'image/svg+xml');
-  res.set('Cache-Control', `no-cache,max-age=${data.duration}`);
-  // console.log(obj[randomIndex].quote)
-  // console.log('index', [randomIndex])
+
+  res.set('Cache-Control', `no-cache,max-age=${data.duration || 60 * 60 * 24}`); // this is for the sake of respecting github camo's caching
+  // Duration defaults to 1 day when unspecified.
+  // TODO:
+  // Implement a caching mechanism that works outside the github camo toolbar.
+  // Implement persistent caching across restarts.
   res.send(getSVG(quote = obj[randomIndex].quote, author = obj[randomIndex].author, data))
 });
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
-
-
-// function getSVG() {
-//   const window = createSVGWindow()
-//   const document = window.document
-
-//   registerWindow(window, document)
-
-//   const canvas = SVG(document.documentElement).size(300, 300)
-
-//   canvas.rect(100, 100).fill('#f06').move(50, 50)
-//   canvas.circle(80).fill('none').stroke({ color: '#000', width: 4 }).move(160, 70)
-
-//   writeFileSync('drawing.svg', canvas.svg())
-//   return '../drawing.svg'
-// }
 
