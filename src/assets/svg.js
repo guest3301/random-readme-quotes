@@ -1,8 +1,8 @@
 const getSVG = (quote, author, props = {}) => {
-  // if (typeof props !== 'object') {
-  //   console.log('Properties must be an Object')
-  //   return 'error'
-  // }
+  if (typeof props !== 'object') {
+    console.log('Properties must be an Object')
+    return 'error'
+  }
     const { color = '48F73B', background = '000000', height = '200', width = '700' } = props; // default values
     return `<svg width="${props.width}" height="${props.height}" xmlns="http://www.w3.org/2000/svg">
   <defs>
