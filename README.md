@@ -7,6 +7,7 @@ There already exists alternatives that generate random quotes daily for readme's
 I decided to write it in nodejs because I wanted to  brush up my JS skills.
 
 [![Getting Over It](https://random-readme-quotes.onrender.com/api/display?color=48F73B&background=000000&height=200&width=700&duration=3600)](https://github.com/guest3301/random-readme-quotes)
+
 _Updates every 1 hour._
 
 
